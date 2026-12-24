@@ -1,0 +1,7 @@
+panel,source_rows,reproduced_rows,points_on_a_dot,colour_agrees_reproduced,colour_agrees_other,coloured_px,coloured_px_far
+Original,2678,50,2678,50,2385,53287,0
+FU,2678,40,2678,39,2394,51529,0
+CF,2678,0,2678,0,2445,52997,0
+SCRUB,2678,100,2678,100,2327,51637,0
+CR,2678,60,2678,60,2369,49994,0
+ORTHO,2678,60,2678,60,2386,48998,0
