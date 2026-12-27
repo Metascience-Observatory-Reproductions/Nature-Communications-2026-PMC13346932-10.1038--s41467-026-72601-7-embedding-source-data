@@ -2,9 +2,9 @@
 
 **Summary**
 
-- The last rows of five of the six panels in Source Data sheet "Fig 3c" (310 rows, 620 coordinates plus 40 hospital labels) are reproduced exactly by NumPy's `np.random.seed(42)` followed by `np.random.uniform(low, high, n)`, one small rectangle per panel: Original 50 rows, FU 40, SCRUB 100, CR 60, ORTHO 60. The CF panel has no such rows.
+- The last rows of five of the six panels in Source Data sheet "Fig 3c" (310 rows, 620 coordinates plus 40 hospital labels) are reproduced exactly by NumPy's `np.random.seed(42)` followed by `np.random.uniform(low, high, n)` (for the FU hospital labels, `np.random.randint(1, 4, 40)` first), one small rectangle per panel: Original 50 rows, FU 40, SCRUB 100, CR 60, ORTHO 60. The CF panel has no such rows.
 - The paper presents these points as "t-SNE representations" of "all positive COVID-19 cases in CURIAL-Combined" from six models, coloured by the NHS trust each patient attended. It does not say that any point was generated.
-- In Original, SCRUB, CR and ORTHO the generated rows are all OUH (Hospital 0), and their rectangles lie inside the dotted ellipses that Fig. 3c draws around the OUH cluster, which the text reads as evidence of site-specific bias.
+- In Original, SCRUB, CR and ORTHO the generated rows are all OUH (Hospital 0), and the generated points lie inside, or (8 of the 60 in ORTHO) just outside, the dotted ellipses that Fig. 3c draws around the OUH cluster, which the text reads as evidence of site-specific bias.
 - Every other row of the sheet is a single-precision (float32) number; the generated rows are double precision. Each panel keeps the same per-hospital counts as CF: the generated rows take the place of rows of the same hospital.
 - The published Fig. 3c plots this sheet, generated rows included: all 16,068 points lie on a plotted dot, and no plotted dot lacks a source-data point.
 
@@ -165,7 +165,7 @@ First two and last row of each block, generated values cut to 15 significant dig
 "Colour agrees" means the pixel at the point shows the colour of its own hospital, or of the dot drawn over it by a later row within one dot radius (4 px); the remaining points lie under overlapping dots of other colours.
 
 - **All six panels plot the sheet's values**, generated rows included. No coloured pixel in any panel is more than 7 px (about 1.7 pt) from a source-data point, so the figure shows no dot that the sheet lacks.
-- **Original, SCRUB, CR, ORTHO.** The generated OUH rectangles sit inside the dotted ellipses (overlay). Inside each rectangle, generated vs other OUH rows: Original 50 and 40, SCRUB 100 and 35, CR 60 and 14, ORTHO 60 and 75 (observation 5); in CR the overlay shows the ellipse's other OUH points to the right of the rectangle.
+- **Original, SCRUB, CR, ORTHO.** The generated OUH points sit inside the dotted ellipses (overlay), except 8 of the 60 in ORTHO (sheet rows 2625, 2627, 2640, 2644, 2661, 2663, 2670 and 2678), which lie just outside the ellipse's lower-left edge in the published figure. Inside each rectangle, generated vs other OUH rows: Original 50 and 40, SCRUB 100 and 35, CR 60 and 14, ORTHO 60 and 75 (observation 5); in CR the overlay shows the ellipse's other OUH points to the right of the rectangle.
 - **FU.** The 40 generated points (PUH, UHB and BH, none OUH) form a square at UMAP-1 7.5-9, UMAP-2 −9 to −7.5, in the middle of the panel the text calls "essentially unclusterable by hospital sites".
 - **CF**, the panel with no generated rows, also shows a dotted ellipse around an OUH group.
 
