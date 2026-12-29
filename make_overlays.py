@@ -26,6 +26,10 @@ import numpy as np
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt   # noqa: E402
 
+import fetch_sources
+
+fetch_sources.fetch()   # downloads what this script reads into sources/, if it is not there
+
 HERE = Path(__file__).resolve().parent
 PDF = HERE / 'sources' / '10.1038--s41467-026-72601-7.pdf'
 PAGE = 11            # 0-based: printed page 12 holds Fig. 3

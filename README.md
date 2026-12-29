@@ -275,6 +275,7 @@ cover the rest of the reproduction.
 | `compare.csv` | published, generated and diff for the 310 generated rows |
 | `checks.py` | observations 1-8 |
 | `make_overlays.py` | Fig. 3c comparison; writes `overlays/figure_3c_overlay.png` and `figure_comparison.csv` (needs the article PDF in `sources/`) |
+| `fetch_sources.py` | downloads the published PDF that the figure scripts read into `sources/` (public PMC Open Access copy, SHA-256 checked); the scripts call it themselves |
 | `figure_comparison.csv` | per-panel agreement between the sheet and the published figure |
 | `screen/` | the screen inputs (non-generated rows of each panel) and their results |
 | `requirements.txt` | Python packages |
@@ -286,7 +287,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
-python make_overlays.py
+python make_overlays.py   # first downloads what it reads into sources/ (fetch_sources.py)
 cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 ```
 
